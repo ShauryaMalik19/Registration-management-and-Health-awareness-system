@@ -1,151 +1,88 @@
-# Health-Awareness-Event-and-Registration-Management-System
-A command-line Python application to manage student registrations and sign-ups for campus health awareness campaigns.
-# Health Care Campaign Management System
+# Health Awareness Campaign Registration System
 
-This is a command-line Python program that helps manage student registrations and health awareness campaign sign-ups on campus.
+A command-line Python app for managing campus health awareness campaigns. Students register once, then sign up for campaigns like blood donation camps, nutrition drives and mental health sessions. Organizers can see who joined what.
+
+Built with plain Python (no external libraries) as a course project for *Problem Solving and Introduction to Python* during my first year at VIT Bhopal.
+
+## Why I built it
+
+Colleges run lots of health events, but sign-ups usually happen on paper or in scattered spreadsheets. That makes it hard to know who registered and who joined which campaign. This app puts registration, the campaign list and sign-ups in one place. The full problem statement is in [statement.md](statement.md).
 
 ## Features
 
-- Register a student with name, registration number, branch and hosteller or day scholar status
+- **Student registration:** name, registration number, branch, and hosteller or day scholar. Duplicate registration numbers are rejected.
+- **Health tips:** a short list of everyday health advice.
+- **Campaign list:** every upcoming campaign with its date, time and venue.
+- **Campaign sign-up:** a registered student joins a campaign using their registration number. The app blocks invalid campaign numbers and double sign-ups.
+- **Student list:** every registered student, with the campaigns they joined.
 
-- Show general health awareness information to students
-
-- List upcoming health campaigns with date, time and venue
-
-- Let an already registered student sign up for a specific campaign
-
-- Display all students who have registered so far
-
-## Requirements
-
-- Python 3.7 or higher
-
-- No external packages are needed. The project only uses Python’s built-in tools
-
-## Environment Setup
-
-1. **Check that Python is installed:**
-
-```bash
-
-python3 --version
+## Demo
 
 ```
-
-If Python is not installed go to https://www.python.org/downloads/ to download it.
-
-2. **Clone the repository:**
-
-```bash
-
-git clone https://github.com/{your-username}/{your-repo-name}
-
-cd {your-repo-name}
-
-```
-
-3. **(Optional but recommended) Create and activate an environment:**
-
-```bash
-
-python3 -m venv venv
-
-source venv/bin/activate      # On macOS/Linux
-
-venv\Scripts\activate         # On Windows
-
-```
-
-## Dependency Installation
-
-The project does not use any external packages. If `requirements.txt` is added later install dependencies using:
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-## Configuration
-
-There are no configuration files API keys or environment variables required to run this program.
-
-## Running the Project
-
-Run the program from the terminal with:
-
-```bash
-
-python3 main.py
-
-```
-
-You will see a menu:
-
-```
-
 ===============================
-
-Health care campaign
-
+    Health Care Campaign
 ===============================
-
 1. Student Registration
-
 2. Show Health Awareness Information
-
 3. View Campaigns
-
 4. Register for a Campaign
-
 5. Display Registered Students
-
 6. Exit
+===============================
+Enter your choice: 4
+_____ Campaign Registration _____
+Enter your registration number: 26BCE10001
+...
+Enter the campaign number you want to join: 2
+Aarav Sharma successfully registered for 'Nutrition Awareness Camp'!
 
+Enter your choice: 5
+_____ Registered Students _____
+Student 1
+Name: Aarav Sharma
+Registration number: 26BCE10001
+Branch: CSE
+Type: Hosteller
+Campaigns: Nutrition Awareness Camp
 ```
 
-Enter the number of the action you want to do. Follow the instructions shown on the screen. Choose option `6` to quit the program.
+*(The student in this demo is made up.)*
 
-### Example Usage
+## How it works
 
-1. Pick option `1` to register as a student. You'll be asked to enter your name, registration number, branch and whether you're a hosteller or a day scholar.
+The program is split into one module per menu option, so each feature can be changed without touching the others.
 
-2. Pick option `3` to see the list of health campaigns.
+| File | What it does |
+|------|--------------|
+| `main.py` | Holds the student and campaign lists, shows the menu, and calls the right function |
+| `Register_student.py` | Collects student details and checks for duplicate registration numbers |
+| `displayHealthAwareness.py` | Prints the health tips |
+| `viewCAMPAIGN.py` | Prints the campaign list |
+| `registercampaign.py` | Finds the student, validates the campaign number, and records the sign-up |
+| `display_stu.py` | Prints every student and the campaigns they joined |
 
-3. Pick option `4` to sign up for one of the campaigns by entering your registration number.
+Each student is a dictionary, and each one keeps a list of the campaigns they joined. All students are stored in one list in `main.py`, which is passed into the functions that need it.
 
-4. Pick option `5` anytime to see all students who are currently registered.
+## Run it
 
-## Notes
+You need Python 3.7 or newer. There are no packages to install.
 
-- All data like student details are kept in memory only. Every time you restart the program the data is lost. There is no database or file to save the data.
-
-- The list of campaigns is written directly in `main.py`. If you need to add a campaign just edit the `campaign` list, in the code.
-
-## Project Structure
-
+```bash
+git clone https://github.com/ShauryaMalik19/Registration-management-and-Health-awareness-system.git
+cd Registration-management-and-Health-awareness-system
+python3 main.py
 ```
 
-your-repo-name/
+Type the number of a menu option and press Enter. Choose 6 to exit.
 
-├── README.md
+## Limitations
 
-├── requirements.txt
+- Data is kept in memory only, so everything is lost when the program closes.
+- Campaigns are written directly in `main.py`. To add one, edit the `campaign` list.
+- There's no login, and registrations can't be edited or deleted.
 
-├──.gitignore
+## What's next
 
-└── main.py
-
-```
-
-## Module Names
-```all module name-
-1. Register_student.py
-2. displayHealthAwareness.py
-3. display_stu.py
-4. registercampaign.py
-5. viewCAMPAIGN.py
-
-
-
-```
+- Save students and campaigns to a JSON file or SQLite so data survives a restart
+- Add `pytest` tests for registration and sign-up
+- Let organizers add campaigns from the menu
